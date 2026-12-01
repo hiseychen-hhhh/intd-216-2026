@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+        content="Outpost Grow — Water Monitor: an Arduino-based prototype exploring timed plant care for a remote greenhouse.">
+
+    <title>Outpost Grow — Water Monitor</title>
+
+    <!-- 加载字体 / Load fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&amp;family=Crimson+Text:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- 连接 CSS / Connect CSS -->
+    <link rel="stylesheet" href="styletest.css">
+</head>
+
+<body>
+
+    <!-- 第一部分：绿色首页 / First section: green header -->
+    <header>
+
+        <div class="hero-layout">
+
+            <!-- 左侧主图 / Left hero image -->
+            <figure class="hero-image">
+                <img src="image/first_page.jpg" alt="Outpost Grow watering prototype beside a potted plant.">
+
+                <figcaption>
+                    Outpost Grow — Water Monitor.
+                </figcaption>
+            </figure>
+
+            <!-- 右侧文字 / Right introduction -->
+            <div class="hero-copy">
+                <h1>Outpost Grow</h1>
+
+                <p class="subtitle">Water Monitor</p>
+
+                <p class="intro">
+                    A greenhouse prototype that waters plants while you're away.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- 导航 / Navigation -->
+        <nav aria-label="Project sections">
+            <ul>
+                <li><a href="#plants">Why plants matter</a></li>
+                <li><a href="#what">What it is</a></li>
+                <li><a href="#who">Who it's for</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#remix">The remix</a></li>
+                <li><a href="#made">How it was made</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- 米白色正文平面 / Cream content surface -->
+    <main id="main-content">
+
+        <!-- 第二部分：植物的重要性 / Second section: plants -->
+        <section id="plants" class="plants-section" aria-labelledby="plants-heading">
+
+
+            <h2 id="plants-heading">
+                WHY PLANTS<br>
+                MATTER
+            </h2>
+
+            <div class="plants-grid">
+
+                <!-- 左侧：食物来源 / Left: food -->
+                <article class="plant-card">
+
+                    <!-- 暂用主图，之后替换 / Placeholder: replace later -->
+                    <img src="image/p8.jpg" alt="Outpost Grow watering prototype in a greenhouse." loading="lazy">
+
+                    <h3>Fresh food, close to home</h3>
+
+                    <p>
+                        Vegetables and herbs connect the greenhouse to everyday
+                        meals. Caring for them protects a source of food.
+                    </p>
+
+                </article>
+
+                <!-- 右侧：联系自然 / Right: connecting with nature -->
+                <article class="plant-card">
+
+                    <!-- 暂用主图，之后替换 / Placeholder: replace later -->
+                    <img src="image/p9.jpg" alt="Outpost Grow watering prototype in a greenhouse." loading="lazy">
+
+                    <h3>A daily connection to nature</h3>
+
+                    <p>
+                        From new leaves to changing seasons, plants make growth
+                        visible. Tending them can become part of everyday life.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p class="plants-bridge">
+                When someone is away, their plants still need care.
+            </p>
+
+        </section>
+
+        <!-- 产品介绍 / Product introduction -->
+        <section id="what" aria-labelledby="what-heading">
+
+            <h2 id="what-heading">What it is</h2>
+
+            <p>
+                Outpost Grow is a timer-based plant watering prototype designed
+                for a small greenhouse. It explores how an Arduino can support
+                a regular watering routine when someone is away from home.
+            </p>
+
+            <p>
+                The user chooses one of three plant presets and starts the system
+                with a button. An LCD shows the selected plant and the countdown
+                to the next watering cycle. A small pump delivers water at the
+                selected interval.
+            </p>
+
+        </section>
+
+        <!-- 使用者与场景 / User and context -->
+        <section id="who" aria-labelledby="who-heading">
+
+            <h2 id="who-heading">Who it's for</h2>
+
+            <p>
+                The project responds to The Lookout, a remote living scenario
+                where someone grows vegetables and herbs but may leave for
+                hunting or seasonal activities. While they are away, the
+                greenhouse still needs regular attention.
+            </p>
+
+            <p>
+                Our intended user checks the plants, fills the reservoir,
+                positions the tubing, and selects a preset before leaving.
+                The prototype explores how a simple, visible interface could
+                make this preparation easier and reduce the need for repeated
+                manual watering.
+            </p>
+
+            <figure>
+                <img src="image/Second_page.jpeg" alt="Outpost Grow in its intended plant-care setting." loading="lazy">
+
+                <figcaption>Plant protection system.</figcaption>
+            </figure>
+            <!-- 用户画像 / User persona -->
+            <figure>
+                <img src="image/Persona.jpg" alt="Persona describing the intended user of Outpost Grow." loading="lazy">
+
+                <figcaption>User persona.</figcaption>
+            </figure>
+
+        </section>
+
+        <!-- 工作方式 / How it works -->
+        <section id="how" aria-labelledby="how-heading">
+
+            <h2 id="how-heading">How it works</h2>
+
+            <p>
+                To use Water Monitor, fill the reservoir and position the outlet
+                tube beside the plant. Turn the dial to choose one of three
+                watering presets, then press the button to start.
+            </p>
+
+            <p>
+                Each preset sets the waiting time between watering cycles.
+                While the system runs, the LCD displays the selected plant
+                and the time remaining until the next cycle. The Arduino
+                tracks elapsed time and compares it with the selected interval.
+            </p>
+
+            <p>
+                When the countdown ends, the Arduino switches the pump on
+                through a transistor. The pump runs for three seconds, then
+                stops, and the next countdown begins. Press the button again
+                to pause the system.
+            </p>
+
+            <figure>
+                <img src="image/Third page.jpeg"
+                    alt="Storyboard illustrating the planned interaction with Water Monitor." loading="lazy">
+
+                <figcaption>Storyboard.</figcaption>
+            </figure>
+
+        </section>
+
+        <!-- Remix 来源 / Remix sources -->
+        <section id="remix" aria-labelledby="remix-heading">
+
+            <h2 id="remix-heading">The remix</h2>
+
+            <p>
+                We combined two Arduino Starter Kit projects. From Project 09 —
+                Motorized Pinwheel, we learned how to use a transistor to control
+                an externally powered motor and adapted this method to switch
+                a water pump.
+            </p>
+
+            <p>
+                From Project 08 — Digital Hourglass, we borrowed the elapsed-time
+                logic to trigger watering at intervals set by the selected plant
+                preset. Together, these ideas became a system that combines
+                timing, a physical input, and a visible output.
+            </p>
+
+        </section>
+
+        <!-- 制作过程 / Making process -->
+        <section id="made" aria-labelledby="made-heading">
+
+            <h2 id="made-heading">How it was made</h2>
+
+            <p>
+                We began by imagining a person at a remote lookout who needed
+                to care for plants while away. Our first idea used a servo
+                to open a valve and let water flow from a tank. During
+                development, we explored a solenoid valve before changing
+                to a small pump that was easier to place inside the enclosure.
+            </p>
+
+            <p>
+                The prototype uses an Arduino Uno, a transistor-controlled pump,
+                a reservoir, a dial, a button, and an LCD. The dial selects a
+                plant preset, the button starts or pauses the timer, and the
+                LCD makes the selected mode and countdown visible.
+            </p>
+
+            <p>
+                We designed a laser-cut, two-level wooden case with lids that
+                open from the top. The front panel holds the controls and
+                screen, while the interior provides space for the circuit,
+                power supply, and tubing. The enclosure can be opened to
+                adjust the components as the prototype develops.
+            </p>
+
+            <p>
+                Testing also helped us distinguish interface feedback from
+                physical performance: a message saying “PUMP ON” does not
+                by itself confirm that water reaches the soil. Further
+                testing needs to check water delivery, timing, and the
+                connections together.
+            </p>
+
+            <figure>
+                <img src="image/Fourth page.jpg" alt="Development images documenting the making of Outpost Grow."
+                    loading="lazy">
+
+                <figcaption>Process.</figcaption>
+            </figure>
+
+        </section>
+
+    </main>
+
+    <!-- 页脚 / Footer -->
+    <footer>
+        <p>Page by Hisey. Device made with Emily.</p>
+        <p>INTD-216, Emily Carr University, Fall 2026.</p>
+        <p>Hand-coded in HTML and CSS.</p>
+    </footer>
+
+</body>
+
+</html>

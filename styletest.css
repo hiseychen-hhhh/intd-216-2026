@@ -1,0 +1,295 @@
+/* styletest.css */
+
+/* 1. 配色 / Colours */
+:root {
+    --color-background: #B2BB86;
+    --color-surface: #F6F3E8;
+    --color-text: #243326;
+}
+
+/* 2. 页面基础设置 / Base styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: "Crimson Text", Georgia, serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+    overflow-wrap: break-word;
+}
+
+/* 3. 标题和段落 / Headings and paragraphs */
+h1,
+h2 {
+    margin: 0 0 16px;
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 700;
+}
+
+h1 {
+    font-family: "Anonymous Pro", "Courier New", monospace;
+    letter-spacing: 1px;
+}
+
+h2,
+h3 {
+    font-family: "Crimson Text", Georgia, serif;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+/* 4. 链接 / Links */
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* 5. 所有图片 / All images */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 32px 0 0;
+}
+
+figure img {
+    width: 100%;
+    border: 2px solid #FFFFFF;
+    border-radius: 8px;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* 6. 绿色首页 / Green header */
+header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 24px 88px;
+}
+
+/* 左图右文 / Image left, text right */
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.hero-image,
+.hero-copy {
+    min-width: 0;
+}
+
+figure.hero-image {
+    margin: 0;
+}
+
+.subtitle {
+    font-family: "Anonymous Pro", "Courier New", monospace;
+    font-weight: 700;
+}
+
+.intro {
+    margin-bottom: 0;
+}
+
+/* 7. 导航 / Navigation */
+header nav {
+    margin-top: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-text);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* 8. 连续的米白色正文 / Continuous cream content */
+main {
+    width: 100%;
+    max-width: none;
+    margin: -24px 0 0;
+    padding: 64px 24px 72px;
+    background-color: var(--color-surface);
+    border-radius: 32px 32px 0 0;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 -8px 24px rgba(36, 51, 38, 0.08);
+}
+
+/* 原有章节保持较窄的阅读宽度 / Narrower reading width */
+main>section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+/* 9. 植物介绍使用更宽的区域 / Wider plant section */
+main>.plants-section {
+    max-width: 1200px;
+    padding-top: 0;
+}
+
+.plants-eyebrow {
+    margin-bottom: 24px;
+    font-family: "Anonymous Pro", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* 大标题 / Large heading */
+.plants-section h2 {
+    margin-bottom: 48px;
+    font-family: "Anonymous Pro", "Courier New", monospace;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
+}
+
+/* 两张图片左右排列 / Two side-by-side blocks */
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.plant-card {
+    min-width: 0;
+}
+
+/* 右侧上移，形成错位 / Raise the right block */
+.plant-card:last-child {
+    margin-top: -96px;
+}
+
+/* 图片尺寸、裁切、白边 / Image sizing, crop and border */
+.plant-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+    border-radius: 12px;
+}
+
+/* 两块内容的小标题 / Card headings */
+.plant-card h3 {
+    margin: 24px 0 12px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.plant-card p {
+    margin-bottom: 0;
+}
+
+/* 底部过渡句 / Closing transition */
+.plants-bridge {
+    margin: 64px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-text);
+    font-size: 24px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* 10. 页脚延续米白色 / Cream footer */
+footer {
+    max-width: none;
+    margin: 0;
+    padding: 0 24px 40px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+footer p {
+    max-width: 720px;
+    margin: 0 auto 8px;
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+}
+
+/* 11. 手机和平板窄屏 / Narrow screens */
+@media (max-width: 800px) {
+    header {
+        padding: 32px 20px 72px;
+    }
+
+    /* 首页改成上下排列 / Stack the header */
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 40px 20px 56px;
+        border-radius: 24px 24px 0 0;
+    }
+
+    /* 植物介绍改成上下排列 / Stack the plant blocks */
+    .plants-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* 手机取消错位 / Remove the offset on mobile */
+    .plant-card:last-child {
+        margin-top: 0;
+    }
+
+    .plants-section h2 {
+        margin-bottom: 32px;
+    }
+
+    main>section {
+        padding-top: 64px;
+    }
+
+    main>.plants-section {
+        padding-top: 0;
+    }
+
+    footer {
+        padding: 0 20px 32px;
+    }
+}
